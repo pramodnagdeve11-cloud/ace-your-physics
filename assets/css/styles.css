@@ -4987,3 +4987,82 @@ body.light-theme .motto-connector {
     display: block;
   }
 }
+
+/* ==========================================================================
+   WIDE INFOGRAPHIC BANNERS ("What we provide in 1:1" & "Teaching Methodology")
+   ========================================================================== */
+.promo-banner-wrap {
+  margin-top: 38px;
+  display: flex;
+  justify-content: center;
+}
+
+.promo-banner-box {
+  position: relative;
+  width: 100%;
+  max-width: 1040px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.35);
+  background: #ffffff;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.promo-banner-box:hover {
+  transform: translateY(-4px);
+  border-color: rgba(250, 204, 21, 0.65);
+  box-shadow: 0 26px 56px rgba(2, 132, 199, 0.26);
+}
+
+.promo-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.promo-banner-hint {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.8);
+  color: #f8fafc;
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  opacity: 0.9;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+
+.promo-banner-box:hover .promo-banner-hint {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
+body.light-theme .promo-banner-box {
+  border-color: rgba(2, 132, 199, 0.22);
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.1);
+}
+
+body.light-theme .promo-banner-box:hover {
+  border-color: #0284c7;
+  box-shadow: 0 24px 50px rgba(2, 132, 199, 0.18);
+}
+
+@media (max-width: 600px) {
+  .promo-banner-box {
+    border-radius: 14px;
+  }
+
+  .promo-banner-hint {
+    font-size: 0.68rem;
+    padding: 4px 9px;
+    bottom: 8px;
+    right: 8px;
+  }
+}
