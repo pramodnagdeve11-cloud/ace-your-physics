@@ -2642,8 +2642,10 @@ body.light-theme .footer-tag:hover {
    ========================================================================== */
 .why-choose-layout {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1fr;
   gap: 36px;
+  max-width: 760px;
+  margin: 0 auto;
   align-items: center;
 }
 
