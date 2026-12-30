@@ -5066,3 +5066,370 @@ body.light-theme .promo-banner-box:hover {
     right: 8px;
   }
 }
+
+/* ==========================================================================
+   DESIGNRUSH EDUCATION SHOWCASE REDESIGN LAYER
+   Authoritative Oxford Navy + Warm Editorial Canvas + Royal Blue & Gold Accents
+   ========================================================================== */
+:root {
+  --dr-navy: #0b1f3a;
+  --dr-navy-soft: #16325b;
+  --dr-royal: #1d4ed8;
+  --dr-sky: #0284c7;
+  --dr-gold: #d97706;
+  --dr-gold-bright: #f59e0b;
+  --dr-ivory: #fbfbf9;
+  --dr-mist: #f2f6fb;
+  --dr-hairline: rgba(11, 31, 58, 0.09);
+  --dr-shadow-card: 0 12px 34px -8px rgba(11, 31, 58, 0.08), 0 2px 6px rgba(11, 31, 58, 0.04);
+  --dr-shadow-hover: 0 24px 48px -12px rgba(11, 31, 58, 0.16), 0 6px 14px rgba(29, 78, 216, 0.08);
+  --dr-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+}
+
+/* Editorial Display Typography */
+h1, .hero-title, .section-head h2, .cta-title, .about-story h2 {
+  font-family: var(--dr-font-serif);
+  letter-spacing: -0.02em;
+}
+
+.hero-title {
+  font-size: clamp(2.55rem, 4.6vw, 3.85rem) !important;
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  line-height: 1.16;
+  font-weight: 700;
+}
+
+.section-head {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 52px;
+}
+
+.section-head p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.section {
+  padding: 96px 0;
+}
+
+/* Editorial Light Mode Canvas & Alternating Bands */
+body.light-theme {
+  background-color: var(--dr-ivory);
+  color: #1e293b;
+}
+
+body.light-theme .section {
+  background-color: #ffffff;
+}
+
+body.light-theme .section-tinted {
+  background-color: var(--dr-mist);
+  border-top: 1px solid var(--dr-hairline);
+  border-bottom: 1px solid var(--dr-hairline);
+}
+
+/* Architectural Subtle Dot-Grid Hero Canvas */
+body.light-theme .hero {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(245, 158, 11, 0.11) 0%, transparent 42%),
+    radial-gradient(circle at 12% 24%, rgba(29, 78, 216, 0.08) 0%, transparent 48%),
+    radial-gradient(rgba(11, 31, 58, 0.08) 1px, transparent 1px),
+    var(--dr-ivory);
+  background-size: auto, auto, 26px 26px, auto;
+  padding-top: 56px;
+  padding-bottom: 84px;
+}
+
+body.light-theme .hero-title,
+body.light-theme .section-head h2,
+body.light-theme .about-story h2 {
+  color: var(--dr-navy);
+}
+
+body.light-theme .gradient-text {
+  background: linear-gradient(120deg, var(--dr-navy) 0%, var(--dr-royal) 55%, var(--dr-gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Refined Top Announcement Bar */
+.top-announcement {
+  background: linear-gradient(90deg, var(--dr-navy) 0%, #132d52 55%, var(--dr-navy) 100%);
+  border-bottom: 2px solid rgba(245, 158, 11, 0.55);
+}
+
+body.light-theme .top-announcement {
+  background: linear-gradient(90deg, var(--dr-navy) 0%, #132d52 55%, var(--dr-navy) 100%);
+  color: #f8fafc;
+}
+
+body.light-theme .top-announcement .announcement-pill {
+  background: var(--dr-gold-bright);
+  color: var(--dr-navy);
+}
+
+body.light-theme .top-announcement .announcement-link,
+body.light-theme .top-announcement .top-social-label {
+  color: #fde68a;
+}
+
+body.light-theme .top-announcement .top-social-link {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+/* Glassmorphic Sticky Header */
+body.light-theme .site-header {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--dr-hairline);
+  box-shadow: 0 4px 20px rgba(11, 31, 58, 0.04);
+}
+
+body.light-theme .nav-link {
+  color: #334155;
+  font-weight: 600;
+}
+
+body.light-theme .nav-link:hover,
+body.light-theme .nav-link.active {
+  color: var(--dr-navy);
+}
+
+body.light-theme .nav-link::after {
+  background: linear-gradient(90deg, var(--dr-royal), var(--dr-gold-bright));
+  height: 2.5px;
+}
+
+/* Eyebrow Pill Badges */
+body.light-theme .badge {
+  background: rgba(29, 78, 216, 0.07);
+  color: var(--dr-navy);
+  border: 1px solid rgba(29, 78, 216, 0.2);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  padding: 6px 15px;
+}
+
+/* High-Contrast Authoritative Buttons */
+body.light-theme .btn-primary {
+  background: linear-gradient(135deg, var(--dr-navy) 0%, var(--dr-navy-soft) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 12px 26px -6px rgba(11, 31, 58, 0.35);
+}
+
+body.light-theme .btn-primary:hover {
+  background: linear-gradient(135deg, var(--dr-navy-soft) 0%, var(--dr-royal) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -6px rgba(29, 78, 216, 0.38);
+}
+
+body.light-theme .btn-secondary {
+  background: #ffffff;
+  color: var(--dr-navy);
+  border: 1.5px solid rgba(11, 31, 58, 0.2);
+  box-shadow: 0 4px 12px rgba(11, 31, 58, 0.05);
+}
+
+body.light-theme .btn-secondary:hover {
+  border-color: var(--dr-navy);
+  background: var(--dr-mist);
+  transform: translateY(-2px);
+}
+
+/* Modular Showcase Cards (Educator, Compare, Reviews, Blog, Contact, FAQ) */
+body.light-theme .teacher-card-hero,
+body.light-theme .compare-card.phyfix,
+body.light-theme .review-graphic-card,
+body.light-theme .blog-card,
+body.light-theme .contact-info-card,
+body.light-theme .contact-form-card,
+body.light-theme .faq-item {
+  background: #ffffff;
+  border: 1px solid var(--dr-hairline);
+  border-radius: 22px;
+  box-shadow: var(--dr-shadow-card);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+body.light-theme .teacher-card-hero {
+  padding: 18px;
+  border: 1px solid rgba(11, 31, 58, 0.12);
+}
+
+body.light-theme .teacher-card-hero:hover,
+body.light-theme .compare-card.phyfix:hover,
+body.light-theme .review-graphic-card:hover,
+body.light-theme .blog-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(29, 78, 216, 0.28);
+  box-shadow: var(--dr-shadow-hover);
+}
+
+body.light-theme .teacher-img-wrap {
+  border-radius: 16px;
+  border: 2px solid rgba(245, 158, 11, 0.35);
+}
+
+body.light-theme .cred-pill {
+  background: var(--dr-mist);
+  color: var(--dr-navy);
+  border: 1px solid rgba(11, 31, 58, 0.1);
+}
+
+body.light-theme .cred-pill.highlight {
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+body.light-theme .hero-motto-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f9ff 58%, #fffbeb 100%);
+  border: 1px solid rgba(11, 31, 58, 0.12);
+  border-radius: 20px;
+  box-shadow: var(--dr-shadow-card);
+}
+
+.motto-quote {
+  font-family: var(--dr-font-serif);
+  font-style: italic;
+}
+
+/* Framed Showcase Banners */
+.promo-banner-box,
+.why-choose-graphic-box,
+.gallery-card.featured-portrait {
+  border-radius: 22px;
+  border: 1px solid rgba(11, 31, 58, 0.12);
+  box-shadow: var(--dr-shadow-card);
+}
+
+.promo-banner-box:hover,
+.why-choose-graphic-box:hover,
+.gallery-card.featured-portrait:hover {
+  box-shadow: var(--dr-shadow-hover);
+}
+
+/* Tab Filter Pills */
+body.light-theme .tab-btn {
+  background: #ffffff;
+  color: #334155;
+  border: 1px solid rgba(11, 31, 58, 0.14);
+  font-weight: 600;
+}
+
+body.light-theme .tab-btn:hover {
+  border-color: var(--dr-navy);
+  color: var(--dr-navy);
+}
+
+body.light-theme .tab-btn.active {
+  background: var(--dr-navy);
+  color: #ffffff;
+  border-color: var(--dr-navy);
+  box-shadow: 0 8px 18px rgba(11, 31, 58, 0.22);
+}
+
+/* Dramatic Navy CTA Banner */
+.cta-section {
+  background: linear-gradient(135deg, #071426 0%, var(--dr-navy) 52%, #132f5c 100%) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-banner-box {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(245, 158, 11, 0.35) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.32) !important;
+}
+
+.cta-banner-box .cta-title {
+  color: #ffffff !important;
+}
+
+.cta-banner-box .cta-desc {
+  color: #dbeafe !important;
+}
+
+/* Authoritative Editorial Dark Navy Footer */
+body.light-theme .site-footer {
+  background: #071426 !important;
+  color: #cbd5e1 !important;
+  border-top: 3px solid var(--dr-gold-bright) !important;
+}
+
+body.light-theme .site-footer p,
+body.light-theme .site-footer .footer-brand p {
+  color: #cbd5e1 !important;
+}
+
+body.light-theme .site-footer h5 {
+  color: #ffffff !important;
+  font-family: var(--dr-font-serif);
+  letter-spacing: 0.02em;
+}
+
+body.light-theme .site-footer a {
+  color: #cbd5e1;
+}
+
+body.light-theme .site-footer a:hover {
+  color: #fbbf24;
+}
+
+body.light-theme .site-footer .footer-social-title {
+  color: #93c5fd !important;
+}
+
+body.light-theme .site-footer .social-link-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+}
+
+body.light-theme .site-footer .footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.12);
+  color: #94a3b8;
+}
+
+body.light-theme .site-footer .logo-for-light {
+  display: none !important;
+}
+
+body.light-theme .site-footer .logo-for-dark {
+  display: block !important;
+}
+
+/* Responsive DesignRush Spacing */
+@media (max-width: 768px) {
+  .section {
+    padding: 64px 0;
+  }
+
+  .section-head {
+    margin-bottom: 36px;
+  }
+
+  body.light-theme .hero {
+    padding-top: 36px;
+    padding-bottom: 52px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.05rem, 8.2vw, 2.65rem) !important;
+  }
+}
