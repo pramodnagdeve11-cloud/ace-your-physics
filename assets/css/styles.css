@@ -1008,11 +1008,11 @@ body.light-theme .hero-pill {
 }
 
 .gallery-card.featured-portrait {
-  height: 290px;
+  height: 350px;
 }
 
 .gallery-card.featured-portrait img {
-  object-position: top center;
+  object-position: center center;
 }
 
 .gallery-row-split {
