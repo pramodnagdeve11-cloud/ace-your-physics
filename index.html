@@ -261,20 +261,23 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
   <link rel="apple-touch-icon" href="assets/images/logo-icon.png?v=2">
   
-  <!-- Immediate Theme Initializer to prevent light/dark flicker (AP Guru clean light theme default) -->
+  <!-- Immediate Theme Initializer to prevent light/dark flicker (respects phone/system dark mode) -->
   <script>
     (function() {
       try {
         var savedTheme = localStorage.getItem('ayp_theme');
-        if (savedTheme !== 'dark') {
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isLight = savedTheme ? savedTheme !== 'dark' : !prefersDark;
+        if (isLight) {
           document.documentElement.classList.add('light-theme');
-          document.body && document.body.classList.add('light-theme');
+        } else {
+          document.documentElement.classList.remove('light-theme');
         }
       } catch(e) {}
     })();
   </script>
 </head>
-<body class="light-theme">
+<body>
 
   <!-- Ambient Backdrop -->
   <div class="bg-mesh"></div>
@@ -352,7 +355,12 @@
         </button>
       </div>
 
-      <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+      <div class="mobile-header-actions">
+        <button class="theme-toggle-btn mobile-theme-btn" type="button" aria-label="Toggle Dark and Light Mode" title="Switch Dark / Light Mode">
+          <span class="theme-icon">🌙</span>
+        </button>
+        <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+      </div>
     </div>
   </header>
 

@@ -2546,10 +2546,12 @@ body.light-theme .footer-tag:hover {
   }
 
   .floating-theme-toggle {
-    bottom: 20px;
+    bottom: 72px;
     left: 14px;
-    padding: 8px 12px;
+    padding: 8px 13px;
     font-size: 0.82rem;
+    z-index: 96;
+    touch-action: manipulation;
   }
 
   .floating-social-dock {
@@ -4952,5 +4954,36 @@ body.light-theme .motto-connector {
   .motto-quote {
     font-size: 1.16rem;
     line-height: 1.48;
+  }
+}
+
+/* ==========================================================================
+   MOBILE HEADER THEME TOGGLE & DARK MODE ACCESSIBILITY
+   ========================================================================== */
+.mobile-header-actions {
+  display: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-theme-btn {
+  padding: 7px 11px;
+  border-radius: 9999px;
+  font-size: 1rem;
+  line-height: 1;
+  touch-action: manipulation;
+}
+
+.theme-toggle-btn {
+  touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+  .mobile-header-actions {
+    display: flex;
+  }
+
+  .mobile-header-actions .mobile-toggle {
+    display: block;
   }
 }

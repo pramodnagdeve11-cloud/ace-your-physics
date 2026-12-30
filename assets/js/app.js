@@ -68,35 +68,57 @@ function initThemeToggle() {
       document.body.classList.remove('light-theme');
     }
 
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isLight ? '#f8fafc' : '#070c18');
+    }
+
     toggleBtns.forEach(btn => {
       const icon = btn.querySelector('.theme-icon');
       const text = btn.querySelector('.theme-text');
       if (isLight) {
-        if (icon) icon.textContent = '☀️';
-        if (text) text.textContent = 'Light';
+        if (icon) icon.textContent = '🌙';
+        if (text) text.textContent = 'Dark';
         btn.setAttribute('title', 'Switch to Dark Mode');
         btn.setAttribute('aria-label', 'Switch to Dark Mode');
       } else {
-        if (icon) icon.textContent = '🌙';
-        if (text) text.textContent = 'Dark';
-        btn.setAttribute('title', 'Switch to Light / White Background Mode');
-        btn.setAttribute('aria-label', 'Switch to Light / White Background Mode');
+        if (icon) icon.textContent = '☀️';
+        if (text) text.textContent = 'Light';
+        btn.setAttribute('title', 'Switch to Light Mode');
+        btn.setAttribute('aria-label', 'Switch to Light Mode');
       }
     });
 
     document.dispatchEvent(new CustomEvent('themeChanged', { detail: { isLight } }));
   }
 
-  // Check saved theme in localStorage (defaults to light theme like AP Guru)
-  const savedTheme = localStorage.getItem('ayp_theme');
-  const isCurrentlyLight = savedTheme !== 'dark';
+  // Respect saved manual preference first; otherwise follow phone/system Dark Mode
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem('ayp_theme');
+  } catch (e) {}
+
+  const darkMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  const isCurrentlyLight = savedTheme ? savedTheme !== 'dark' : !(darkMedia && darkMedia.matches);
   applyTheme(isCurrentlyLight);
+
+  if (darkMedia && typeof darkMedia.addEventListener === 'function') {
+    darkMedia.addEventListener('change', (ev) => {
+      let manual = null;
+      try { manual = localStorage.getItem('ayp_theme'); } catch (e) {}
+      if (!manual) {
+        applyTheme(!ev.matches);
+      }
+    });
+  }
 
   toggleBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const willBeLight = !document.body.classList.contains('light-theme');
-      localStorage.setItem('ayp_theme', willBeLight ? 'light' : 'dark');
+      try {
+        localStorage.setItem('ayp_theme', willBeLight ? 'light' : 'dark');
+      } catch (err) {}
       applyTheme(willBeLight);
     });
   });
