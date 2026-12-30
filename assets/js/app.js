@@ -92,25 +92,14 @@ function initThemeToggle() {
     document.dispatchEvent(new CustomEvent('themeChanged', { detail: { isLight } }));
   }
 
-  // Respect saved manual preference first; otherwise follow phone/system Dark Mode
+  // Default to clean White / Light Mode; switch to Dark Mode when the user clicks the toggle button
   let savedTheme = null;
   try {
     savedTheme = localStorage.getItem('ayp_theme');
   } catch (e) {}
 
-  const darkMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-  const isCurrentlyLight = savedTheme ? savedTheme !== 'dark' : !(darkMedia && darkMedia.matches);
+  const isCurrentlyLight = savedTheme !== 'dark';
   applyTheme(isCurrentlyLight);
-
-  if (darkMedia && typeof darkMedia.addEventListener === 'function') {
-    darkMedia.addEventListener('change', (ev) => {
-      let manual = null;
-      try { manual = localStorage.getItem('ayp_theme'); } catch (e) {}
-      if (!manual) {
-        applyTheme(!ev.matches);
-      }
-    });
-  }
 
   toggleBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
