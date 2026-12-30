@@ -31,6 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initSocialLinks();
   initNavbar();
   initCurriculumFilter();
+  initBlogSection();
+  initContactForm();
   initBookingModal();
   initFaqAccordion();
   initLightbox();
@@ -372,3 +374,161 @@ function initLightbox() {
   });
 }
 
+
+/* ==========================================================================
+   8. DAILY PHYSICS BLOG (FILTERING & ARTICLE READER MODAL)
+   ========================================================================== */
+const BLOG_ARTICLES = {
+  'spinning-top': {
+    category: 'Concepts',
+    readTime: '3 min read',
+    title: "Why Doesn't a Spinning Top Fall Immediately?",
+    paragraphs: [
+      'When a top is stationary, gravity pulls down on its center of mass and creates a torque that immediately tips it over onto the table.',
+      'When the top spins rapidly, it possesses a large angular momentum vector L pointing along its spin axis. Gravity still applies the same sideways torque τ, but remember Newton\'s rotational law: τ = dL/dt.',
+      'Instead of pulling L straight downward, a perpendicular torque changes the direction of L sideways. That steady circular swing of the spin axis is called gyroscopic precession!'
+    ],
+    takeaway: 'Key Takeaway: Torque does not always rotate an object in the direction you push—it rotates the angular momentum vector L toward the direction of the torque.'
+  },
+  'gps-relativity': {
+    category: 'Applications',
+    readTime: '4 min read',
+    title: "How GPS Satellites Use Einstein's Relativity Every Day",
+    paragraphs: [
+      'Your phone calculates location by measuring the tiny nanosecond delay of radio signals arriving from GPS satellites orbiting ~20,200 km above Earth.',
+      'Because those satellites move at ~14,000 km/h, Special Relativity predicts their atomic clocks run slower by about 7 microseconds per day. Meanwhile, weaker gravity at high altitude causes General Relativity to speed them up by about 45 microseconds per day.',
+      'Combined, satellite clocks gain roughly 38 microseconds every single day! Without relativistic correction, GPS errors would drift by over 10 km daily.'
+    ],
+    takeaway: 'Key Takeaway: Relativity is not just abstract textbook math—your daily maps and navigation depend directly on relativistic time corrections.'
+  },
+  'kinematics-sheet': {
+    category: 'Resources',
+    readTime: '5 min read',
+    title: 'High-Yield Kinematics & Newton\'s Laws Formula Sheet',
+    paragraphs: [
+      'For constant acceleration along a straight line, master the three core equations: v = u + at, s = ut + ½at², and v² = u² + 2as—and always draw a clear positive axis before plugging in signs.',
+      'For 2D projectile motion, separate horizontal (ax = 0, constant velocity) and vertical (ay = −g) motion. Both axes share one bridge variable: time of flight (t).',
+      'For Newton\'s Laws, draw an isolated Free-Body Diagram (FBD) first, split angled forces along and perpendicular to the incline or acceleration axis, and write ΣF = ma strictly for one direction at a time.'
+    ],
+    takeaway: 'Key Takeaway: Over 80% of Mechanics exam errors come from inconsistent sign conventions or skipping Free-Body Diagrams—not from forgetting formulas.'
+  },
+  'lenz-law': {
+    category: 'Concepts',
+    readTime: '3 min read',
+    title: "Understanding Lenz's Law Without Memorizing",
+    paragraphs: [
+      'Lenz\'s Law states that an induced current always flows in a direction that opposes the change in magnetic flux that produced it—often shown by the minus sign in Faraday\'s Law: ε = −dΦ/dt.',
+      'Think of it as nature\'s conservation of energy! If the induced current helped the approaching magnet instead of opposing it, the magnet would accelerate faster by itself, generating infinite energy for free—which is impossible.',
+      'To find direction quickly: (1) check whether magnetic flux through the loop is increasing or decreasing, (2) create an induced field that fights that change, and (3) curl your right-hand fingers to read the induced current direction.'
+    ],
+    takeaway: 'Key Takeaway: Lenz\'s Law is simply conservation of energy applied to electromagnetism—nature always resists sudden flux changes.'
+  }
+};
+
+function initBlogSection() {
+  const filterBtns = document.querySelectorAll('.blog-filter-btn');
+  const cards = document.querySelectorAll('.blog-card');
+  const modal = document.getElementById('blogModal');
+  const closeBtn = document.getElementById('blogModalClose');
+  const categoryEl = document.getElementById('blogModalCategory');
+  const titleEl = document.getElementById('blogModalTitle');
+  const bodyEl = document.getElementById('blogModalBody');
+  const askBtn = document.getElementById('blogAskWhatsApp');
+
+  if (filterBtns.length && cards.length) {
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-blog-filter');
+        cards.forEach(card => {
+          const cat = card.getAttribute('data-blog-category');
+          if (filter === 'all' || cat === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+
+  if (!modal) return;
+
+  function openArticle(id) {
+    const article = BLOG_ARTICLES[id];
+    if (!article) return;
+
+    if (categoryEl) categoryEl.textContent = `${article.category} · ${article.readTime}`;
+    if (titleEl) titleEl.textContent = article.title;
+    if (bodyEl) {
+      bodyEl.innerHTML =
+        article.paragraphs.map(p => `<p>${p}</p>`).join('') +
+        `<div class="blog-takeaway-box">${article.takeaway}</div>`;
+    }
+    if (askBtn) {
+      const msg = `Hello Vikash Sir, I read your Daily Physics Blog article "${article.title}" and would like to discuss it / book a 1-on-1 class.`;
+      askBtn.href = `https://wa.me/919617445950?text=${encodeURIComponent(msg)}`;
+    }
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeArticle() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const id = card.getAttribute('data-article-id');
+      if (id) openArticle(id);
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeArticle);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeArticle();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeArticle();
+    }
+  });
+}
+
+/* ==========================================================================
+   9. CONTACT & CONSULTATION ENQUIRY FORM (#contactForm)
+   ========================================================================== */
+function initContactForm() {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = (document.getElementById('contactName')?.value || '').trim();
+    const phone = (document.getElementById('contactPhone')?.value || '').trim();
+    const grade = (document.getElementById('contactGrade')?.value || '').trim();
+    const message = (document.getElementById('contactMessage')?.value || '').trim();
+
+    if (!name || !phone) {
+      showToast('Please enter your name and WhatsApp / phone number.');
+      return;
+    }
+
+    const lines = [
+      'Hello Vikash Sir! I would like to book a Free 1:1 Physics Consultation.',
+      `Name: ${name}`,
+      `Contact: ${phone}`,
+      grade ? `Class / Board: ${grade}` : '',
+      message ? `Message / Topics: ${message}` : ''
+    ].filter(Boolean);
+
+    const url = `https://wa.me/919617445950?text=${encodeURIComponent(lines.join('\n'))}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    showToast('Redirecting to WhatsApp to confirm your consultation!');
+    form.reset();
+  });
+}
