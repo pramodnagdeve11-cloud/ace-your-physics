@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initBookingModal();
   initFaqAccordion();
+  initTestimonialsCarousel();
   initLightbox();
 });
 
@@ -542,4 +543,111 @@ function initContactForm() {
     showToast('Redirecting to WhatsApp to confirm your consultation!');
     form.reset();
   });
+}
+
+/* ==========================================================================
+   10. TESTIMONIALS SLIDING CAROUSEL (#testimonialCarousel)
+   ========================================================================== */
+function initTestimonialsCarousel() {
+  const carousel = document.getElementById('testimonialCarousel');
+  const track = document.getElementById('testimonialTrack');
+  const dotsWrap = document.getElementById('testimonialDots');
+  const prevBtn = document.getElementById('testimonialPrev');
+  const nextBtn = document.getElementById('testimonialNext');
+
+  if (!carousel || !track || !dotsWrap) return;
+  const slides = Array.from(track.querySelectorAll('.ayp-testimonial-slide'));
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer = null;
+  let touchStartX = 0;
+  let touchDeltaX = 0;
+
+  // Build pagination dots
+  dotsWrap.innerHTML = '';
+  const dots = slides.map((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'ayp-carousel-dot' + (idx === 0 ? ' active' : '');
+    dot.setAttribute('role', 'tab');
+    dot.setAttribute('aria-label', `Show review ${idx + 1} of ${slides.length}`);
+    dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    dot.addEventListener('click', () => {
+      goTo(idx);
+      restartAutoPlay();
+    });
+    dotsWrap.appendChild(dot);
+    return dot;
+  });
+
+  function goTo(index) {
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dots.forEach((dot, i) => {
+      const isActive = i === current;
+      dot.classList.toggle('active', isActive);
+      dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+  }
+
+  function startAutoPlay() {
+    stopAutoPlay();
+    timer = setInterval(() => goTo(current + 1), 5000);
+  }
+
+  function stopAutoPlay() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function restartAutoPlay() {
+    stopAutoPlay();
+    startAutoPlay();
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      goTo(current - 1);
+      restartAutoPlay();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      goTo(current + 1);
+      restartAutoPlay();
+    });
+  }
+
+  // Pause autoplay while interacting
+  carousel.addEventListener('mouseenter', stopAutoPlay);
+  carousel.addEventListener('mouseleave', startAutoPlay);
+  carousel.addEventListener('focusin', stopAutoPlay);
+  carousel.addEventListener('focusout', startAutoPlay);
+
+  // Mobile touch swipe support
+  track.addEventListener('touchstart', (e) => {
+    touchStartX = e.touches[0].clientX;
+    touchDeltaX = 0;
+    stopAutoPlay();
+  }, { passive: true });
+
+  track.addEventListener('touchmove', (e) => {
+    touchDeltaX = e.touches[0].clientX - touchStartX;
+  }, { passive: true });
+
+  track.addEventListener('touchend', () => {
+    if (Math.abs(touchDeltaX) > 45) {
+      if (touchDeltaX < 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+    touchDeltaX = 0;
+    startAutoPlay();
+  }, { passive: true });
+
+  goTo(0);
+  startAutoPlay();
 }

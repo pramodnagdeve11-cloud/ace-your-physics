@@ -257,7 +257,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Stylesheet & Official Favicon -->
-  <link rel="stylesheet" href="assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="assets/css/styles.css?v=4">
   <link rel="icon" type="image/png" href="assets/images/favicon.png?v=2">
   <link rel="apple-touch-icon" href="assets/images/logo-icon.png?v=2">
   
@@ -556,189 +556,226 @@
         <p>Verified admissions and results into premier global institutions including IIT Kanpur, top engineering colleges, and Ivy League universities.</p>
       </div>
 
-      <!-- Verified Student Reviews Gallery (Original Student Cards with Click-to-Zoom) -->
-      <div class="review-cards-gallery">
-        
-        <!-- CARD 1: Bhavesh Bisen (IIT Kanpur) -->
-        <div class="review-graphic-card open-lightbox-img" data-img-src="assets/images/reviews/review-bhavesh-iitk.webp" data-img-title="Bhavesh Bisen - IIT Kanpur (11th CBSE Physics)">
-          <div class="review-img-wrap">
-            <img src="assets/images/reviews/review-bhavesh-iitk.webp" alt="Bhavesh Bisen Student Testimonial - IIT Kanpur" loading="lazy">
-            <div class="review-overlay-btn">
-              <span class="review-zoom-pill">🔍 View Original Card</span>
+      <!-- Testimonials Carousel (TeachYourself-style sliding review card) -->
+      <div class="ayp-testimonial-carousel" id="testimonialCarousel" aria-roledescription="carousel" aria-label="Student Reviews">
+        <button class="ayp-carousel-arrow prev" id="testimonialPrev" type="button" aria-label="Previous review">‹</button>
+
+        <div class="ayp-carousel-viewport">
+          <div class="ayp-carousel-track" id="testimonialTrack">
+
+            <!-- SLIDE 1: Bhavesh Bisen -->
+            <div class="ayp-testimonial-slide">
+              <div class="ayp-review-card">
+                <div class="ayp-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="ayp-review-head">
+                  <div class="ayp-review-avatar">
+                    <img src="assets/images/reviews/review-bhavesh-iitk.webp" alt="Bhavesh Bisen" loading="eager" style="width: 298%; height: 298%; left: -14%; top: -57%;">
+                  </div>
+                  <div class="ayp-review-meta">
+                    <h4>Bhavesh Bisen</h4>
+                    <span>(11th CBSE Physics, 2021 · IIT Kanpur)</span>
+                  </div>
+                  <span class="ayp-review-quote-mark" aria-hidden="true">“</span>
+                </div>
+                <p class="ayp-review-text">
+                  I genuinely loved learning Physics from Vikash Sir. What made the experience special was that I got to learn so much more than just Physics. Along with the subject, I learned many little but meaningful things about life. Some teachers teach you subjects, while some leave you with lessons that stay with you forever. Thank you, Sir! ❤️
+                </p>
+                <button type="button" class="ayp-review-orig-btn open-lightbox-img" data-img-src="assets/images/reviews/review-bhavesh-iitk.webp" data-img-title="Bhavesh Bisen - IIT Kanpur (11th CBSE Physics)">
+                  🔍 View Original Review Card
+                </button>
+              </div>
             </div>
-          </div>
-          <div class="review-card-details">
-            <div class="review-student-header">
-              <h4>Bhavesh Bisen</h4>
-              <span class="review-student-tag">🏛️ IIT Kanpur</span>
+
+            <!-- SLIDE 2: Balin Sahni -->
+            <div class="ayp-testimonial-slide">
+              <div class="ayp-review-card">
+                <div class="ayp-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="ayp-review-head">
+                  <div class="ayp-review-avatar">
+                    <img src="assets/images/reviews/review-balin.webp" alt="Balin Sahni" loading="lazy" style="width: 298%; height: 298%; left: -16%; top: -57%;">
+                  </div>
+                  <div class="ayp-review-meta">
+                    <h4>Balin Sahni</h4>
+                    <span>(Engineering Physics, 2nd Yr CSE · Bangalore)</span>
+                  </div>
+                  <span class="ayp-review-quote-mark" aria-hidden="true">“</span>
+                </div>
+                <p class="ayp-review-text">
+                  Vikash Sir has always made Physics easier and more interesting to learn. His interactive way of teaching and ability to explain even difficult concepts in simple terms made his classes genuinely enjoyable. He always encouraged us to ask questions and made sure we understood what was being taught rather than just memorising things.
+                </p>
+                <button type="button" class="ayp-review-orig-btn open-lightbox-img" data-img-src="assets/images/reviews/review-balin.webp" data-img-title="Balin Sahni - Engineering Physics (Bangalore)">
+                  🔍 View Original Review Card
+                </button>
+              </div>
             </div>
-            <div class="review-student-info">11th CBSE Physics (2021) · IIT Kanpur</div>
-            <p class="review-student-quote-preview">
-              "What made the experience special was that I got to learn so much more than just Physics. Along with the subject, I learned many meaningful things about life..."
-            </p>
+
+            <!-- SLIDE 3: Ashwini Sharnagat -->
+            <div class="ayp-testimonial-slide">
+              <div class="ayp-review-card">
+                <div class="ayp-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="ayp-review-head">
+                  <div class="ayp-review-avatar">
+                    <img src="assets/images/reviews/review-ashwini.webp" alt="Ashwini Sharnagat" loading="lazy" style="width: 298%; height: 298%; left: -12%; top: -51%;">
+                  </div>
+                  <div class="ayp-review-meta">
+                    <h4>Ashwini Sharnagat</h4>
+                    <span>(10th CBSE Maths · Pune)</span>
+                  </div>
+                  <span class="ayp-review-quote-mark" aria-hidden="true">“</span>
+                </div>
+                <p class="ayp-review-text">
+                  Vikash Sir was my Maths teacher in Class 10, and I had a really good experience learning from him. He always explained things patiently and made sure we understood the concepts properly. Maths used to feel difficult sometimes, but his way of teaching made it much easier. He was always there to help whenever we had doubts. Thank you, Sir!
+                </p>
+                <button type="button" class="ayp-review-orig-btn open-lightbox-img" data-img-src="assets/images/reviews/review-ashwini.webp" data-img-title="Ashwini Sharnagat - 10th CBSE Maths (Pune)">
+                  🔍 View Original Review Card
+                </button>
+              </div>
+            </div>
+
+            <!-- SLIDE 4: Shyamli Vaidya -->
+            <div class="ayp-testimonial-slide">
+              <div class="ayp-review-card">
+                <div class="ayp-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="ayp-review-head">
+                  <div class="ayp-review-avatar">
+                    <img src="assets/images/reviews/review-shyamli.webp" alt="Shyamli Vaidya" loading="lazy" style="width: 298%; height: 298%; left: -12%; top: -57%;">
+                  </div>
+                  <div class="ayp-review-meta">
+                    <h4>Shyamli Vaidya</h4>
+                    <span>(12th CBSE Physics, 2022)</span>
+                  </div>
+                  <span class="ayp-review-quote-mark" aria-hidden="true">“</span>
+                </div>
+                <p class="ayp-review-text">
+                  It was a great learning experience with Vikash Sir. I never knew how complex things are part of life and part of day to day routine. His teaching helped me a lot to make Physics even more interesting and enjoyable.
+                </p>
+                <button type="button" class="ayp-review-orig-btn open-lightbox-img" data-img-src="assets/images/reviews/review-shyamli.webp" data-img-title="Shyamli Vaidya - 12th CBSE Physics">
+                  🔍 View Original Review Card
+                </button>
+              </div>
+            </div>
+
+            <!-- SLIDE 5: Amitansh Pardhi -->
+            <div class="ayp-testimonial-slide">
+              <div class="ayp-review-card">
+                <div class="ayp-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="ayp-review-head">
+                  <div class="ayp-review-avatar">
+                    <img src="assets/images/reviews/review-amitansh.webp" alt="Amitansh Pardhi" loading="lazy" style="width: 298%; height: 298%; left: -12%; top: -51%;">
+                  </div>
+                  <div class="ayp-review-meta">
+                    <h4>Amitansh Pardhi</h4>
+                    <span>(10th CBSE Maths · Nagpur)</span>
+                  </div>
+                  <span class="ayp-review-quote-mark" aria-hidden="true">“</span>
+                </div>
+                <p class="ayp-review-text">
+                  Learning Mathematics was not just about memorizing formulae. It helped me develop strong problem-solving skills. Your guidance made the toughest board exam topics so much easier to grasp. Vikash Sir's classes were always engaging and enjoyable. Thank you for being such an excellent teacher!
+                </p>
+                <button type="button" class="ayp-review-orig-btn open-lightbox-img" data-img-src="assets/images/reviews/review-amitansh.webp" data-img-title="Amitansh Pardhi - 10th CBSE Maths (Nagpur)">
+                  🔍 View Original Review Card
+                </button>
+              </div>
+            </div>
+
+            <!-- SLIDE 6: Tanisha Pardhi -->
+            <div class="ayp-testimonial-slide">
+              <div class="ayp-review-card">
+                <div class="ayp-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="ayp-review-head">
+                  <div class="ayp-review-avatar">
+                    <img src="assets/images/reviews/review-tanisha.png" alt="Tanisha Pardhi" loading="lazy" style="width: 298%; height: 298%; left: -14%; top: -66%;">
+                  </div>
+                  <div class="ayp-review-meta">
+                    <h4>Tanisha Pardhi</h4>
+                    <span>(10th CBSE Physics)</span>
+                  </div>
+                  <span class="ayp-review-quote-mark" aria-hidden="true">“</span>
+                </div>
+                <p class="ayp-review-text">
+                  Learning Physics was not just about formulas and concepts — it also helped me develop a better way of thinking and understanding things. The guidance and teaching made even difficult topics easier to grasp and made the learning experience truly enjoyable.
+                </p>
+                <button type="button" class="ayp-review-orig-btn open-lightbox-img" data-img-src="assets/images/reviews/review-tanisha.png" data-img-title="Tanisha Pardhi - 10th CBSE Physics">
+                  🔍 View Original Review Card
+                </button>
+              </div>
+            </div>
+
+            <!-- SLIDE 7: Riya Bansod -->
+            <div class="ayp-testimonial-slide">
+              <div class="ayp-review-card">
+                <div class="ayp-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="ayp-review-head">
+                  <div class="ayp-review-avatar">
+                    <img src="assets/images/reviews/review-riya.png" alt="Riya Bansod" loading="lazy" style="width: 325%; height: 325%; left: -17%; top: -86%;">
+                  </div>
+                  <div class="ayp-review-meta">
+                    <h4>Riya Bansod</h4>
+                    <span>(Former Class 11 Student · CBSE Physics)</span>
+                  </div>
+                  <span class="ayp-review-quote-mark" aria-hidden="true">“</span>
+                </div>
+                <p class="ayp-review-text">
+                  It was not just about understanding Physics; it was also about learning little things that make a difference in the way we think.
+                </p>
+                <button type="button" class="ayp-review-orig-btn open-lightbox-img" data-img-src="assets/images/reviews/review-riya.png" data-img-title="Riya Bansod - Former Class 11 CBSE Physics">
+                  🔍 View Original Review Card
+                </button>
+              </div>
+            </div>
+
+            <!-- SLIDE 8: Rishika Pache -->
+            <div class="ayp-testimonial-slide">
+              <div class="ayp-review-card">
+                <div class="ayp-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="ayp-review-head">
+                  <div class="ayp-review-avatar">
+                    <img src="assets/images/reviews/review-rishika.webp" alt="Rishika Pache" loading="lazy" style="width: 298%; height: 298%; left: -14%; top: -63%;">
+                  </div>
+                  <div class="ayp-review-meta">
+                    <h4>Rishika Pache</h4>
+                    <span>(CUET-UG & 12th MPBSE Physics)</span>
+                  </div>
+                  <span class="ayp-review-quote-mark" aria-hidden="true">“</span>
+                </div>
+                <p class="ayp-review-text">
+                  There is a difference between reading and understanding physics. Your way of clearing the concept of physics is very helpful to understand it.
+                </p>
+                <button type="button" class="ayp-review-orig-btn open-lightbox-img" data-img-src="assets/images/reviews/review-rishika.webp" data-img-title="Rishika Pache - CUET-UG & 12th MPBSE Physics">
+                  🔍 View Original Review Card
+                </button>
+              </div>
+            </div>
+
+            <!-- SLIDE 9: Arnav -->
+            <div class="ayp-testimonial-slide">
+              <div class="ayp-review-card">
+                <div class="ayp-review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="ayp-review-head">
+                  <div class="ayp-review-avatar">
+                    <img src="assets/images/reviews/review-arnav.webp" alt="Arnav" loading="lazy" style="width: 298%; height: 298%; left: -14%; top: -60%;">
+                  </div>
+                  <div class="ayp-review-meta">
+                    <h4>Arnav</h4>
+                    <span>(12th Physics UP Boards · Allahabad, UP)</span>
+                  </div>
+                  <span class="ayp-review-quote-mark" aria-hidden="true">“</span>
+                </div>
+                <p class="ayp-review-text">
+                  I genuinely loved learning Physics from Vikash Sir. What made the experience special was that I got to learn so much more than just Physics. Some teachers teach you subjects, while some leave you with lessons that stay with you forever. Thank you, Sir! ❤️
+                </p>
+                <button type="button" class="ayp-review-orig-btn open-lightbox-img" data-img-src="assets/images/reviews/review-arnav.webp" data-img-title="Arnav - 12th Physics UP Boards (Allahabad)">
+                  🔍 View Original Review Card
+                </button>
+              </div>
+            </div>
+
           </div>
         </div>
 
-        <!-- CARD 2: Balin Sahni (Engineering Physics, Bangalore) -->
-        <div class="review-graphic-card open-lightbox-img" data-img-src="assets/images/reviews/review-balin.webp" data-img-title="Balin Sahni - Engineering Physics (Bangalore)">
-          <div class="review-img-wrap">
-            <img src="assets/images/reviews/review-balin.webp" alt="Balin Sahni Student Testimonial - Bangalore" loading="lazy">
-            <div class="review-overlay-btn">
-              <span class="review-zoom-pill">🔍 View Original Card</span>
-            </div>
-          </div>
-          <div class="review-card-details">
-            <div class="review-student-header">
-              <h4>Balin Sahni</h4>
-              <span class="review-student-tag">💻 2nd Yr CSE</span>
-            </div>
-            <div class="review-student-info">Engineering Physics · Bangalore</div>
-            <p class="review-student-quote-preview">
-              "His interactive way of teaching and ability to explain even difficult concepts in simple terms made his classes genuinely enjoyable..."
-            </p>
-          </div>
-        </div>
+        <button class="ayp-carousel-arrow next" id="testimonialNext" type="button" aria-label="Next review">›</button>
 
-        <!-- CARD 3: Ashwini Sharnagat (10th CBSE Maths, Pune) -->
-        <div class="review-graphic-card open-lightbox-img" data-img-src="assets/images/reviews/review-ashwini.webp" data-img-title="Ashwini Sharnagat - 10th CBSE Maths (Pune)">
-          <div class="review-img-wrap">
-            <img src="assets/images/reviews/review-ashwini.webp" alt="Ashwini Sharnagat Student Testimonial - Pune" loading="lazy">
-            <div class="review-overlay-btn">
-              <span class="review-zoom-pill">🔍 View Original Card</span>
-            </div>
-          </div>
-          <div class="review-card-details">
-            <div class="review-student-header">
-              <h4>Ashwini Sharnagat</h4>
-              <span class="review-student-tag">📐 CBSE 10th</span>
-            </div>
-            <div class="review-student-info">10th CBSE Maths · Pune</div>
-            <p class="review-student-quote-preview">
-              "He always explained things patiently and made sure we understood the concepts properly. Maths used to feel difficult, but his way of teaching made it much easier..."
-            </p>
-          </div>
-        </div>
-
-        <!-- CARD 4: Shyamli Vaidya (12th CBSE Physics) -->
-        <div class="review-graphic-card open-lightbox-img" data-img-src="assets/images/reviews/review-shyamli.webp" data-img-title="Shyamli Vaidya - 12th CBSE Physics">
-          <div class="review-img-wrap">
-            <img src="assets/images/reviews/review-shyamli.webp" alt="Shyamli Vaidya Student Testimonial - 12th CBSE Physics" loading="lazy">
-            <div class="review-overlay-btn">
-              <span class="review-zoom-pill">🔍 View Original Card</span>
-            </div>
-          </div>
-          <div class="review-card-details">
-            <div class="review-student-header">
-              <h4>Shyamli Vaidya</h4>
-              <span class="review-student-tag">⚛️ Physics Easy</span>
-            </div>
-            <div class="review-student-info">12th CBSE Physics (2022)</div>
-            <p class="review-student-quote-preview">
-              "I never know how the complex things are part of life and very part of day to day routine. His teaching helped me make Physics even more interesting and enjoyable..."
-            </p>
-          </div>
-        </div>
-
-        <!-- CARD 5: Amitansh Pardhi (10th CBSE Maths, Nagpur) -->
-        <div class="review-graphic-card open-lightbox-img" data-img-src="assets/images/reviews/review-amitansh.webp" data-img-title="Amitansh Pardhi - 10th CBSE Maths (Nagpur)">
-          <div class="review-img-wrap">
-            <img src="assets/images/reviews/review-amitansh.webp" alt="Amitansh Pardhi Student Testimonial - Nagpur" loading="lazy">
-            <div class="review-overlay-btn">
-              <span class="review-zoom-pill">🔍 View Original Card</span>
-            </div>
-          </div>
-          <div class="review-card-details">
-            <div class="review-student-header">
-              <h4>Amitansh Pardhi</h4>
-              <span class="review-student-tag">🎯 Board Topper</span>
-            </div>
-            <div class="review-student-info">10th CBSE Maths · Nagpur</div>
-            <p class="review-student-quote-preview">
-              "Learning Mathematics was not just about memorizing formulae. Your guidance made the toughest board exam topics so much easier to grasp..."
-            </p>
-          </div>
-        </div>
-
-        <!-- CARD 6: Tanisha Pardhi (10th CBSE Physics) -->
-        <div class="review-graphic-card open-lightbox-img" data-img-src="assets/images/reviews/review-tanisha.png" data-img-title="Tanisha Pardhi - 10th CBSE Physics">
-          <div class="review-img-wrap">
-            <img src="assets/images/reviews/review-tanisha.png" alt="Tanisha Pardhi Student Testimonial - 10th CBSE Physics" loading="lazy">
-            <div class="review-overlay-btn">
-              <span class="review-zoom-pill">🔍 View Original Card</span>
-            </div>
-          </div>
-          <div class="review-card-details">
-            <div class="review-student-header">
-              <h4>Tanisha Pardhi</h4>
-              <span class="review-student-tag">💡 First Principles</span>
-            </div>
-            <div class="review-student-info">10th CBSE Physics</div>
-            <p class="review-student-quote-preview">
-              "It helped me develop a better way of thinking and understanding things. The teaching made even difficult topics easier to grasp and truly enjoyable..."
-            </p>
-          </div>
-        </div>
-
-        <!-- CARD 7: Riya Bansod (CBSE Physics) -->
-        <div class="review-graphic-card open-lightbox-img" data-img-src="assets/images/reviews/review-riya.png" data-img-title="Riya Bansod - Former Class 11 CBSE Physics">
-          <div class="review-img-wrap">
-            <img src="assets/images/reviews/review-riya.png" alt="Riya Bansod Student Testimonial - CBSE Physics" loading="lazy">
-            <div class="review-overlay-btn">
-              <span class="review-zoom-pill">🔍 View Original Card</span>
-            </div>
-          </div>
-          <div class="review-card-details">
-            <div class="review-student-header">
-              <h4>Riya Bansod</h4>
-              <span class="review-student-tag">🧠 Critical Thinking</span>
-            </div>
-            <div class="review-student-info">Former Class 11 Student · CBSE Physics</div>
-            <p class="review-student-quote-preview">
-              "It was not just about understanding Physics; it was also about learning little things that make a difference in the way we think..."
-            </p>
-          </div>
-        </div>
-
-        <!-- CARD 8: Rishika Pache (CUET-UG & 12th MPBSE Physics) -->
-        <div class="review-graphic-card open-lightbox-img" data-img-src="assets/images/reviews/review-rishika.webp" data-img-title="Rishika Pache - CUET-UG & 12th MPBSE Physics">
-          <div class="review-img-wrap">
-            <img src="assets/images/reviews/review-rishika.webp" alt="Rishika Pache Student Testimonial - CUET-UG & 12th MPBSE" loading="lazy">
-            <div class="review-overlay-btn">
-              <span class="review-zoom-pill">🔍 View Original Card</span>
-            </div>
-          </div>
-          <div class="review-card-details">
-            <div class="review-student-header">
-              <h4>Rishika Pache</h4>
-              <span class="review-student-tag">🏆 CUET-UG</span>
-            </div>
-            <div class="review-student-info">CUET-UG & 12th MPBSE Physics</div>
-            <p class="review-student-quote-preview">
-              "There is a difference between reading and understanding physics. Your way using to clear the concept of physics is very helpful to understand it..."
-            </p>
-          </div>
-        </div>
-
-        <!-- CARD 9: Arnav (12th Physics UP Boards, Allahabad) -->
-        <div class="review-graphic-card open-lightbox-img" data-img-src="assets/images/reviews/review-arnav.webp" data-img-title="Arnav - 12th Physics UP Boards (Allahabad)">
-          <div class="review-img-wrap">
-            <img src="assets/images/reviews/review-arnav.webp" alt="Arnav Student Testimonial - UP Boards Allahabad" loading="lazy">
-            <div class="review-overlay-btn">
-              <span class="review-zoom-pill">🔍 View Original Card</span>
-            </div>
-          </div>
-          <div class="review-card-details">
-            <div class="review-student-header">
-              <h4>Arnav</h4>
-              <span class="review-student-tag">📚 12th Board</span>
-            </div>
-            <div class="review-student-info">12th Physics UP Boards · Allahabad, UP</div>
-            <p class="review-student-quote-preview">
-              "Some teachers teach you subjects, while some leave you with lessons that stay with you forever. Thank you, Sir! ❤️"
-            </p>
-          </div>
-        </div>
-
+        <div class="ayp-carousel-dots" id="testimonialDots" role="tablist" aria-label="Choose a student review"></div>
       </div>
     </div>
   </section>
@@ -1391,6 +1428,6 @@
   </div>
 
   <!-- Application Script -->
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/app.js?v=2"></script>
 </body>
 </html>
