@@ -5731,3 +5731,42 @@ body.light-theme .ayp-carousel-arrow:hover {
     gap: 10px;
   }
 }
+
+/* Clean Zoom Caption Button Below Infographic Banner (never covers image text) */
+.promo-banner-wrap {
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.promo-banner-caption-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.promo-banner-caption-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(56, 189, 248, 0.2);
+  border-color: #38bdf8;
+}
+
+body.light-theme .promo-banner-caption-btn {
+  background: #f0f9ff;
+  border-color: #bae6fd;
+  color: #0369a1;
+}
+
+body.light-theme .promo-banner-caption-btn:hover {
+  background: #e0f2fe;
+  border-color: #0284c7;
+}
