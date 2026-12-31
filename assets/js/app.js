@@ -8,13 +8,13 @@
  */
 window.AYP_SOCIAL = {
   // Apna YouTube channel link yahan daalein:
-  youtube: 'https://youtube.com/@aceyourphysics',
+  youtube: 'https://www.youtube.com/@AceYourPhysics_3026',
 
   // Apna LinkedIn profile/page link yahan daalein:
-  linkedin: 'https://linkedin.com/company/aceyourphysics',
+  linkedin: 'https://www.linkedin.com/company/aceyourphysics/',
 
   // Apna Instagram profile link yahan daalein:
-  instagram: 'https://instagram.com/aceyourphysics',
+  instagram: 'https://www.instagram.com/aceyourphysics_3026',
   
   // Apna Facebook page link yahan daalein:
   facebook: 'https://facebook.com/aceyourphysics',
