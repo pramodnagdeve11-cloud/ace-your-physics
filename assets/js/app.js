@@ -20,7 +20,7 @@ window.AYP_SOCIAL = {
   facebook: 'https://facebook.com/aceyourphysics',
   
   // Apna Telegram channel ya group link yahan daalein:
-  telegram: 'https://t.me/aceyourphysics',
+  telegram: 'https://t.me/AceYourPhysics3026',
   
   // WhatsApp direct link:
   whatsapp: 'https://wa.me/919617445950?text=Hello%20Vikash%20Sir%2C%20I%20am%20interested%20in%20Ace%20Your%20Physics%20classes.'
